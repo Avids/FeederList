@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feeder List Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Project Feeder List Builder</h1>
+    <p>Manage your feeder schedule and size conductors in the CSA cable sizing page.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Project Details</h2>
+      <div class="field">
+        <label for="project-name">Project Name <span class="required">*</span></label>
+        <input id="project-name" type="text" placeholder="e.g., Building A Expansion" required>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Panel / Equipment List</h2>
+      <div class="grid two-col align-end">
+        <div class="field">
+          <label for="equipment-name">Panel or Equipment Name</label>
+          <input id="equipment-name" type="text" placeholder="e.g., MSB-1, MCC-2, Chiller-01">
+        </div>
+        <button id="btn-add-equipment" class="btn primary" type="button">Add Equipment</button>
+      </div>
+      <ul id="equipment-list" class="pill-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Add New Feeder</h2>
+      <p class="muted compact">Choose From/To from entered equipment names, then open cable sizing.</p>
+      <div class="grid two-col">
+        <div class="field">
+          <label for="from-equipment">From <span class="required">*</span></label>
+          <select id="from-equipment"></select>
+        </div>
+        <div class="field">
+          <label for="to-equipment">To <span class="required">*</span></label>
+          <select id="to-equipment"></select>
+        </div>
+      </div>
+      <button id="btn-open-sizer" class="btn primary" type="button">Add Feeder (Open Cable Sizing)</button>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Feeder List</h2>
+        <span id="feeder-count" class="muted">0 feeders</span>
+      </div>
+      <div class="table-wrap">
+        <table id="feeder-table">
+          <thead>
+            <tr>
+              <th>Feeder ID</th>
+              <th>From</th>
+              <th>To</th>
+              <th>V</th>
+              <th>A</th>
+              <th>Conductor Size</th>
+              <th>Bonding Conductor</th>
+              <th>Length</th>
+              <th>Install Method</th>
+              <th>Insulation</th>
+              <th>VD %</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="feeder-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Project Actions</h2>
+      <div class="actions">
+        <button id="btn-save-project" class="btn">Save Project (JSON)</button>
+        <button id="btn-load-project" class="btn">Load Project (JSON)</button>
+        <button id="btn-export-pdf" class="btn">Export PDF</button>
+        <button id="btn-export-excel" class="btn">Export Excel</button>
+        <button id="btn-clear-project" class="btn danger">Clear All</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
